@@ -43,17 +43,24 @@ win32 {
 }
 
 !win32 {
-    # Linux and Unix Native Platform Enforcements
-    QMAKE_CXXFLAGS *= -fstack-protector-all --param ssp-buffer-size=1
-    QMAKE_LFLAGS *= -rdynamic -fstack-protector-all --param ssp-buffer-size=1
-    !macx {
-        DEFINES += LINUX
-        LIBS += -lrt
-        QMAKE_LFLAGS *= -no-pie
-    }
-    contains(RELEASE, 1) {
-        LIBS += -Wl,-Bstatic
-    }
+  # Linux and Unix Native Platform Enforcements
+  DEFINES += BITCOIN_NEED_QT_PLUGINS
+  QTPLUGIN += qwebp
+
+  QMAKE_CXXFLAGS *= -fstack-protector-all --param ssp-buffer-size=1 -DBOOST_BIND_GLOBAL_PLACEHOLDERS
+  QMAKE_LFLAGS *= -rdynamic -fstack-protector-all --param ssp-buffer-size=1
+  !macx {
+    DEFINES += LINUX
+
+    # Explicitly pull in your Ubuntu dynamic system libraries here:
+    LIBS += -lboost_system -lboost_filesystem -lboost_thread -lboost_program_options -lboost_chrono
+    LIBS += -ldb_cxx -lssl -lcrypto -lrt
+    LIBS += -lwebp
+    QMAKE_LFLAGS *= -no-pie
+  }
+  contains(RELEASE, 1) {
+    LIBS += -Wl,-Bstatic
+  }
 }
 
 # Mac Build Framework Targets
