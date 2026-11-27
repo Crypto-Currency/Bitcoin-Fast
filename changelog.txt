@@ -1,5 +1,10 @@
 Change log.
 
+v4.1.1.0 - Nov 2026
+- increased dbcache from 24MB to 1024MB (1GB)
+- increase log buffer (database/log) from 1MB to 16MB
+- increase max log size from 10MB to 64MB
+ 
 v4.1.0.1 - June 2026
 - update to Ubuntu 22.04
 - update boost 1.74

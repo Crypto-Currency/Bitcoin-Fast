@@ -1,6 +1,6 @@
 TEMPLATE = app
 TARGET = bitcoin-fast-qt
-VERSION = 4.0.0.1
+VERSION = 4.1.1.1
 
 INCLUDEPATH += src src/json src/qt build
 
